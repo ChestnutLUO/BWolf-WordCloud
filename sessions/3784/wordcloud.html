@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<title>弹幕词云 - 先看新干员再聊卫改动 | BWolf</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #2d2d2d;
+  color: #e0e0e0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  padding: 16px 24px;
+  background: #252525;
+  border-bottom: 1px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.header-logo {
+  width: 45px;
+  height: 45px;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+.header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e94560;
+}
+.header .meta {
+  font-size: 13px;
+  color: #8892b0;
+}
+.header .meta span { margin-left: 16px; }
+.area-tag {
+  display: inline-block;
+  background: #0f3460;
+  color: #48c9b0;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+.back-link {
+  color: #e94560;
+  text-decoration: none;
+  font-size: 14px;
+}
+.back-link:hover { text-decoration: underline; }
+#wordcloud-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 600px;
+}
+.logo-watermark {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  opacity: 0.3;
+  width: 120px;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="https://bwolf.work">
+    <img src="../../assets/logo.svg" alt="BWolf" class="header-logo">
+  </a>
+  <div>
+    <h1>先看新干员再聊卫改动 弹幕词云</h1>
+    <div class="meta">
+      <span>2026-11-30 17:22</span>
+      <span>弹幕数: 4226</span>
+      <span>词条数: 147</span>
+      <span class="area-tag">手游-明日方舟</span>
+    </div>
+  </div>
+  <a class="back-link" href="../..">← 返回列表</a>
+</div>
+<div id="wordcloud-canvas"></div>
+<div class="logo-watermark"><img src="../../assets/logo.svg" alt="BWolf" width="120"></div>
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.3/src/wordcloud2.js"
+        integrity="sha384-u5MoeP7iId/1yQx8f8/zcqsP99YhxCZvFoH6oeDF83VKVEr453M7FTJwkVy6b0Jo"
+        crossorigin="anonymous"></script>
+<script>
+var wordData = [["说不出话", 311], ["喂喂喂", 269], ["听不见", 201], ["？", 190], ["听得见", 177], ["卡卡卡", 92], ["不播就丨", 85], ["支支吾吾", 78], ["不卡", 66], ["不播就滚", 63], ["睡觉", 49], ["886886", 47], ["🐉了", 44], ["甜甜甜", 41], ["爆了", 34], ["懂你意思", 28], ["往外出往外出", 25], ["刚来什么杯", 25], ["小兔喝奶", 22], ["🐉", 22], ["声音太大了", 21], ["886", 21], ["华为不卡", 20], ["@血狼破军：沃日 宽带欠费了 缴费一下", 18], ["老了就退网", 17], ["没声音", 17], ["dnys", 16], ["有声音", 16], ["啥杯", 16], ["看得见", 15], ["?", 14], ["刚来，什么杯", 14], ["往外出", 14], ["1", 13], ["一点都不卡", 12], ["听不见听不见", 12], ["听得到", 12], ["卡比", 11], ["iceb", 10], ["智力没问题", 10], ["晚上好", 10], ["好流畅的直播间", 10], ["你这直播真是太流畅了👍一点都不卡😄十分良好的观看体验😄", 9], ["歪歪歪", 9], ["听得见听得见", 9], ["甲哥爆了", 9], ["先说结论", 8], ["听不到", 8], ["什么杯", 8], ["人呢", 8], ["聋了", 8], ["喂喂喂？", 7], ["🐉子", 7], ["卓别林：👍👍👍卓别林：👍👍👍", 7], ["很流畅", 7], ["不播就滚不播就滚", 7], ["不想播就丨", 7], ["111", 6], ["卡", 6], ["够军", 6], ["🐲了", 6], ["扫墓", 6], ["饿", 6], ["🐲", 6], ["直播真好做啊", 6], ["捏柿子", 6], ["血狼破军和贝多芬的共同点：死了", 6], ["你🐉了", 6], ["千万别说话", 5], ["毒耳机", 5], ["好流畅啊", 5], ["开门", 5], ["若只", 5], ["2", 5], ["-3000", 5], ["扫", 5], ["刚来啥杯", 5], ["听见了", 5], ["何意味", 5], ["没声音啊", 5], ["刚来，主播啥杯", 5], ["新神已至", 5], ["🎦本场为轮监血狼内容，同样精彩哦！", 4], ["11.30不播", 4], ["那你别听了", 4], ["声音好大", 4], ["不播就退网", 4], ["-2000", 4], ["不播就", 4], ["hyw", 4], ["不播就滚😡", 4], ["什么情况", 4], ["🎧：爆了", 4], ["不播就l", 4], ["听不见啊", 4], ["若智", 4], ["喂？", 4], ["喂喂", 4], ["超大杯", 4], ["聽不見", 4], ["不播就|", 4], ["主播啥杯", 4], ["不拉表就丨", 4], ["？？", 4], ["@血狼破军 : 沃日 宽带欠费了 缴费一下", 4], ["你🐲了", 4], ["智利没问题", 4], ["啥杯主播", 4], ["耳机什么杯", 3], ["播不了就滚", 3], ["军哥，我学了你的大丑已经野排20连胜啦！", 3], ["高了", 3], ["耳机噩梦了", 3], ["你龙了", 3], ["吹哨", 3], ["🐉了就退网", 3], ["扎啤", 3], ["不拉表就下播", 3], ["好了", 3], ["咔咔", 3], ["新神已至！", 3], ["👂🏻🐲了", 3], ["喂", 3], ["老了", 3], ["听的见", 3], ["不播就｜", 3], ["语气对了", 3], ["再见了同小接", 3], ["甲哥别这么说", 3], ["龙狼99", 3], ["聋狼99", 3], ["龙", 3], ["卡卡", 3], ["一哥", 3], ["学", 3], ["刚来，啥杯", 3], ["聋狼", 3], ["有了", 3], ["哪来的音乐", 3], ["哈哈大笑", 3], ["播不了就下播", 3], ["好流畅的直播间，主播长的好看，声音还好听，直播间弹幕还都特别有爱", 3], ["呃呃", 3], ["诺基亚不卡", 3], ["卡卡卡卡", 3], ["聋了就退网", 3], ["够🐉", 3]];
+var el = document.getElementById('wordcloud-canvas');
+function render() {
+  var w = el.offsetWidth;
+  var h = Math.max(window.innerHeight - el.offsetTop, 600);
+  el.style.height = h + 'px';
+  var maxFreq = wordData[0] ? wordData[0][1] : 1;
+  var maxFontSize = Math.min(w, h) * 3 / 8;
+  WordCloud(el, {
+    list: wordData,
+    weightFactor: function(size) {
+      return Math.max(Math.pow(size / maxFreq, 0.6) * maxFontSize, 10);
+    },
+    fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif',
+    color: function() {
+      var colors = ['#e94560','#48c9b0','#f39c12','#e74c3c','#3498db',
+        '#2ecc71','#9b59b6','#1abc9c','#e67e22','#ff6b6b','#feca57',
+        '#54a0ff','#5f27cd','#01a3a4','#f368e0','#ff9ff3'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    },
+    backgroundColor: '#2d2d2d',
+    gridSize: 4,
+    minSize: 2,
+    rotateRatio: 0.4,
+    minRotation: -Math.PI / 4,
+    maxRotation: Math.PI / 4,
+    shape: 'circle',
+    ellipticity: 0.65,
+    shuffle: true,
+    drawOutOfBound: false,
+    shrinkToFit: true
+  });
+}
+render();
+window.addEventListener('resize', function() {
+  clearTimeout(window._wcTimer);
+  window._wcTimer = setTimeout(render, 300);
+});
+</script>
+</body>
+</html>
