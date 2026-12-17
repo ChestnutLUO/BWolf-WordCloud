@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<title>弹幕词云 - 远见洞天VS大千世界 | BWolf</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #2d2d2d;
+  color: #e0e0e0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  padding: 16px 24px;
+  background: #252525;
+  border-bottom: 1px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.header-logo {
+  width: 45px;
+  height: 45px;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+.header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e94560;
+}
+.header .meta {
+  font-size: 13px;
+  color: #8892b0;
+}
+.header .meta span { margin-left: 16px; }
+.area-tag {
+  display: inline-block;
+  background: #0f3460;
+  color: #48c9b0;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+.back-link {
+  color: #e94560;
+  text-decoration: none;
+  font-size: 14px;
+}
+.back-link:hover { text-decoration: underline; }
+#wordcloud-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 600px;
+}
+.logo-watermark {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  opacity: 0.3;
+  width: 120px;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="https://bwolf.work">
+    <img src="../../assets/logo.svg" alt="BWolf" class="header-logo">
+  </a>
+  <div>
+    <h1>远见洞天VS大千世界 弹幕词云</h1>
+    <div class="meta">
+      <span>2026-12-17 18:50</span>
+      <span>弹幕数: 35326</span>
+      <span>词条数: 200</span>
+      <span class="area-tag">手游-明日方舟</span>
+    </div>
+  </div>
+  <a class="back-link" href="../..">← 返回列表</a>
+</div>
+<div id="wordcloud-canvas"></div>
+<div class="logo-watermark"><img src="../../assets/logo.svg" alt="BWolf" width="120"></div>
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.3/src/wordcloud2.js"
+        integrity="sha384-u5MoeP7iId/1yQx8f8/zcqsP99YhxCZvFoH6oeDF83VKVEr453M7FTJwkVy6b0Jo"
+        crossorigin="anonymous"></script>
+<script>
+var wordData = [["？", 2515], ["说不出话", 928], ["够军", 654], ["我就是那个", 343], ["军奴", 279], ["好结局", 215], ["我不敢看了", 213], ["坏结局", 210], ["?", 207], ["？？？", 191], ["爆了", 165], ["睡觉", 149], ["孕", 137], ["羞死了", 118], ["玩对了", 117], ["可惜", 98], ["灯丝", 95], ["不够军", 94], ["运", 93], ["捏柿子", 91], ["慢慢想", 90], ["坏了", 88], ["扫", 84], ["伪军", 81], ["跪下", 79], ["癔症", 79], ["发狂了", 76], ["-2", 74], ["支支吾吾", 65], ["？？", 60], ["喂喂喂", 59], ["小兔喝奶", 59], ["善意", 57], ["好低迷啊", 55], ["饿", 54], ["藏好了", 50], ["学", 48], ["军怒", 47], ["桂霞", 47], ["叙一把", 47], ["恩人", 45], ["kkrj", 45], ["老了就退网", 44], ["？？？？", 42], ["少人", 42], ["就是会没有的呀", 41], ["全对", 41], ["吹哨", 41], ["收到", 40], ["贴吧见", 40], ["好", 40], ["自己退", 39], ["还真是", 38], ["软柿子", 37], ["借过一下", 37], ["ooc了", 36], ["对了", 34], ["智力没问题", 34], ["坏", 34], ["灵巧", 34], ["锁", 34], ["高高在上", 33], ["不敢看了", 33], ["善意对比", 33], ["甜甜甜", 33], ["-4", 31], ["-3", 31], ["哈哈大笑", 30], ["尿了没", 30], ["dnys", 29], ["白板", 29], ["升本", 29], ["叫牛魔", 28], ["吃袜子", 28], ["毒房主", 28], ["就是会没有的啊", 27], ["对咯", 27], ["iceb", 27], ["？？？？？", 26], ["超大杯", 25], ["魔王", 25], ["往里进", 25], ["神了", 24], ["区", 24], ["舒服了", 24], ["哈哈哈", 24], ["大大方方", 23], ["糯", 23], ["考", 23], ["投资人", 23], ["善意卡怪", 22], ["不公平", 22], ["退役", 22], ["迅捷", 22], ["爷爷要死了", 21], ["云", 21], ["上本", 21], ["好舒服啊", 21], ["军奴sc", 21], ["够龙", 21], ["语气对了", 21], ["懂你意思", 21], ["886886", 21], ["大千世界", 20], ["不要不要", 20], ["少人？", 20], ["1", 20], ["炎一把", 20], ["退了口口", 20], ["好高迷啊", 20], ["远见", 19], ["雷一把", 19], ["扎啤吧", 19], ["嘴硬", 19], ["升", 19], ["看看人家", 18], ["迅捷呢", 18], ["投资人不要？", 18], ["莱一把", 18], ["好好好", 17], ["队友脸色对了", 17], ["吸血", 17], ["-10", 17], ["少人了", 17], ["fw", 17], ["两腿一张", 17], ["我知道了", 17], ["80队友", 17], ["镜神", 17], ["魔了", 16], ["我已启动", 16], ["等死", 16], ["9", 16], ["吓哭了", 16], ["开宫开宫", 16], ["m3", 16], ["军奴缪缪", 16], ["精品大果", 16], ["冰", 16], ["开宫", 15], ["学到了", 15], ["v神", 15], ["325", 15], ["哈哈哈哈哈", 15], ["老妈到了", 15], ["穴", 15], ["不对不对", 15], ["-1", 15], ["队友脸色不对了", 15], ["对喽", 15], ["炮炮？", 14], ["空过", 14], ["哈哈哈哈", 14], ["老了", 14], ["又是类军", 14], ["精准", 14], ["886", 14], ["唉", 14], ["无敌了", 14], ["不是啊", 14], ["扎啤", 13], ["我的日常罢了", 13], ["哈哈", 13], ["龙一把", 13], ["三精准", 13], ["全错", 13], ["我就是", 13], ["智力有问题", 13], ["敷衍", 13], ["卖", 13], ["亏了", 13], ["道歉", 13], ["暴力", 12], ["白铁", 12], ["踩头", 12], ["ooc", 12], ["口口", 12], ["sb", 12], ["渡桥", 12], ["完了", 12], ["不要", 12], ["不打投资人？", 12], ["投资人？", 12], ["够牛", 12], ["不敢", 12], ["退了口口3", 12], ["开挂了", 12], ["玩不玩", 12], ["全卖了", 12], ["你玩不玩", 11], ["冰冰冰", 11], ["我来我来", 11], ["退了cf", 11], ["灵巧？", 11], ["玩错了", 11], ["挖", 11], ["大果", 11], ["不来了", 11], ["不能", 11], ["罗罗", 11]];
+var el = document.getElementById('wordcloud-canvas');
+function render() {
+  var w = el.offsetWidth;
+  var h = Math.max(window.innerHeight - el.offsetTop, 600);
+  el.style.height = h + 'px';
+  var maxFreq = wordData[0] ? wordData[0][1] : 1;
+  var maxFontSize = Math.min(w, h) * 3 / 8;
+  WordCloud(el, {
+    list: wordData,
+    weightFactor: function(size) {
+      return Math.max(Math.pow(size / maxFreq, 0.6) * maxFontSize, 10);
+    },
+    fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif',
+    color: function() {
+      var colors = ['#e94560','#48c9b0','#f39c12','#e74c3c','#3498db',
+        '#2ecc71','#9b59b6','#1abc9c','#e67e22','#ff6b6b','#feca57',
+        '#54a0ff','#5f27cd','#01a3a4','#f368e0','#ff9ff3'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    },
+    backgroundColor: '#2d2d2d',
+    gridSize: 4,
+    minSize: 2,
+    rotateRatio: 0.4,
+    minRotation: -Math.PI / 4,
+    maxRotation: Math.PI / 4,
+    shape: 'circle',
+    ellipticity: 0.65,
+    shuffle: true,
+    drawOutOfBound: false,
+    shrinkToFit: true
+  });
+}
+render();
+window.addEventListener('resize', function() {
+  clearTimeout(window._wcTimer);
+  window._wcTimer = setTimeout(render, 300);
+});
+</script>
+</body>
+</html>
