@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<title>弹幕词云 - 先卫然后迟点联动 | BWolf</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #2d2d2d;
+  color: #e0e0e0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  padding: 16px 24px;
+  background: #252525;
+  border-bottom: 1px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.header-logo {
+  width: 45px;
+  height: 45px;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+.header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e94560;
+}
+.header .meta {
+  font-size: 13px;
+  color: #8892b0;
+}
+.header .meta span { margin-left: 16px; }
+.area-tag {
+  display: inline-block;
+  background: #0f3460;
+  color: #48c9b0;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+.back-link {
+  color: #e94560;
+  text-decoration: none;
+  font-size: 14px;
+}
+.back-link:hover { text-decoration: underline; }
+#wordcloud-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 600px;
+}
+.logo-watermark {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  opacity: 0.3;
+  width: 120px;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="https://bwolf.work">
+    <img src="../../assets/logo.svg" alt="BWolf" class="header-logo">
+  </a>
+  <div>
+    <h1>先卫然后迟点联动 弹幕词云</h1>
+    <div class="meta">
+      <span>2026-12-22 17:04</span>
+      <span>弹幕数: 46513</span>
+      <span>词条数: 200</span>
+      <span class="area-tag">手游-明日方舟</span>
+    </div>
+  </div>
+  <a class="back-link" href="../..">← 返回列表</a>
+</div>
+<div id="wordcloud-canvas"></div>
+<div class="logo-watermark"><img src="../../assets/logo.svg" alt="BWolf" width="120"></div>
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.3/src/wordcloud2.js"
+        integrity="sha384-u5MoeP7iId/1yQx8f8/zcqsP99YhxCZvFoH6oeDF83VKVEr453M7FTJwkVy6b0Jo"
+        crossorigin="anonymous"></script>
+<script>
+var wordData = [["？", 3315], ["说不出话", 1285], ["fw", 918], ["🐰：👀🐜vs🐜 😄😄", 428], ["够军", 351], ["灯丝", 347], ["?", 328], ["尿了没", 308], ["羞死了", 208], ["坏结局", 192], ["爆了", 190], ["可惜", 190], ["好结局", 188], ["扫", 185], ["睡觉", 162], ["区", 153], ["我就是那个", 144], ["？？？", 144], ["自己退", 144], ["军奴", 136], ["F", 109], ["不用看", 101], ["🐷", 99], ["支支吾吾", 95], ["玩对了", 95], ["就是会没有的呀", 94], ["只会这个", 94], ["苦苦苦", 92], ["捏柿子", 89], ["小兔喝奶", 84], ["运", 81], ["癔症", 80], ["325", 78], ["游龙", 73], ["孕", 72], ["饿", 71], ["做题区", 70], ["好低迷啊", 68], ["送", 67], ["dnys", 67], ["善意", 66], ["懂你意思", 64], ["少人？", 62], ["银灰亲嘴", 59], ["吹哨", 58], ["🐖", 58], ["收到", 57], ["盘点那些血狼破军的高光时间 1：堵住女厕所 2.堵住男厕所", 56], ["慢慢想", 56], ["？？", 55], ["[llpp325qhh799A2]只炮sekipo邀请你加入卫戍协议:规程【终极模拟】", 53], ["还真是", 53], ["血狼破军你2026年12月22号晚上为什么要卖水灯心，我被气晕了现在才醒😅", 53], ["配了", 53], ["开门", 52], ["D-", 51], ["iceb", 51], ["A+", 50], ["f", 49], ["回家了", 49], ["等死", 48], ["B", 47], ["🐇：👻我等着你回来👻等着你回来👻", 47], ["不敢", 47], ["886886", 46], ["弹幕全在骂你 就我和你聊游戏还捏我 下次直接骂", 45], ["智力没问题", 45], ["-1", 45], ["太变态了", 44], ["退役", 43], ["蓟县", 42], ["不够军", 42], ["倒转", 42], ["那就是要", 42], ["🐟🐟🐦🐦🐻🐻🦁🦁：军哥我们来找你了", 42], ["sekipo帽", 42], ["🐟🐦🐻🦁🐿：军哥我们来了", 41], ["好像串了", 41], ["sb", 39], ["转一把", 39], ["hide", 39], ["学", 39], ["藏好了", 39], ["全对", 38], ["smbdj", 38], ["91", 37], ["坏", 37], ["扎啤吧", 37], ["云", 36], ["哈哈大笑", 35], ["嘴硬", 35], ["-10", 35], ["严查", 35], ["对喽", 35], ["对了", 35], ["跪下", 34], ["竟敢无视灯", 34], ["？？？？", 34], ["哈哈哈", 34], ["我不敢看了", 33], ["奇迹倒转", 33], ["抢播报", 33], ["阿戈尔", 33], ["超大杯", 33], ["余额不足哦", 32], ["军怒", 31], ["联动什么", 31], ["就是会没有的啊", 31], ["可以", 31], ["智力有问题", 31], ["鱼鱼熊熊", 30], ["D+", 30], ["看得见", 29], ["叙一把", 29], ["哈哈哈哈哈哈", 29], ["67", 29], ["🦐", 29], ["要饿死了", 29], ["商务", 29], ["er", 29], ["善意-1", 29], ["哈哈哈哈", 28], ["区区", 28], ["严查交大", 28], ["逛街", 28], ["极限", 28], ["卡一把", 28], ["坏了", 27], ["饿啊", 26], ["A-", 26], ["C", 26], ["死了", 26], ["🤖：够人", 26], ["ghost win", 26], ["甜甜甜", 26], ["军神", 26], ["你是？", 26], ["往里进", 26], ["阿", 26], ["好似", 26], ["谁没笑", 25], ["伊一把", 25], ["吃力", 24], ["78", 24], ["对咯", 24], ["军奴sc", 24], ["卡缪", 24], ["676767", 24], ["d-", 23], ["尿了", 23], ["臭了", 23], ["我知道了", 23], ["let me play", 23], ["语气对了", 23], ["恩人", 23], ["发狂了", 22], ["b", 22], ["好机会", 22], ["桂霞", 22], ["退了zmd", 22], ["再见了", 22], ["难道说", 22], ["FW", 22], ["饿死了", 21], ["ooc了", 21], ["一脚", 21], ["下药了", 21], ["不对不对", 21], ["佩佩藏好了", 20], ["大大方方", 20], ["甲哥爆了", 20], ["公式", 20], ["伪军", 20], ["哈哈", 19], ["糯", 19], ["吸血", 19], ["高高在上", 19], ["大果", 19], ["好", 19], ["神了", 19], ["0", 19], ["喜欢吃", 19], ["贪吃", 18], ["往里进往里进", 18], ["躺赢", 18], ["厕所游龙", 18], ["那就是要发", 18], ["寒神", 18], ["才八点", 18], ["HLTV:v社考虑将厕所移除图池，血狼:“我没想到这会那么快的到来，我该考虑退役了”", 18], ["少人了", 18], ["没绷住", 17], ["324", 17], ["二哥", 17], ["升", 17], ["脸色对了", 17], ["哈哈哈哈哈", 16], ["大肥兔", 16], ["有毒", 16], ["很遗憾", 16]];
+var el = document.getElementById('wordcloud-canvas');
+function render() {
+  var w = el.offsetWidth;
+  var h = Math.max(window.innerHeight - el.offsetTop, 600);
+  el.style.height = h + 'px';
+  var maxFreq = wordData[0] ? wordData[0][1] : 1;
+  var maxFontSize = Math.min(w, h) * 3 / 8;
+  WordCloud(el, {
+    list: wordData,
+    weightFactor: function(size) {
+      return Math.max(Math.pow(size / maxFreq, 0.6) * maxFontSize, 10);
+    },
+    fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif',
+    color: function() {
+      var colors = ['#e94560','#48c9b0','#f39c12','#e74c3c','#3498db',
+        '#2ecc71','#9b59b6','#1abc9c','#e67e22','#ff6b6b','#feca57',
+        '#54a0ff','#5f27cd','#01a3a4','#f368e0','#ff9ff3'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    },
+    backgroundColor: '#2d2d2d',
+    gridSize: 4,
+    minSize: 2,
+    rotateRatio: 0.4,
+    minRotation: -Math.PI / 4,
+    maxRotation: Math.PI / 4,
+    shape: 'circle',
+    ellipticity: 0.65,
+    shuffle: true,
+    drawOutOfBound: false,
+    shrinkToFit: true
+  });
+}
+render();
+window.addEventListener('resize', function() {
+  clearTimeout(window._wcTimer);
+  window._wcTimer = setTimeout(render, 300);
+});
+</script>
+</body>
+</html>
