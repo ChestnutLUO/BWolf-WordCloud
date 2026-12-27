@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<title>弹幕词云 - 舟戍杯day2 | BWolf</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #2d2d2d;
+  color: #e0e0e0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  padding: 16px 24px;
+  background: #252525;
+  border-bottom: 1px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.header-logo {
+  width: 45px;
+  height: 45px;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+.header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e94560;
+}
+.header .meta {
+  font-size: 13px;
+  color: #8892b0;
+}
+.header .meta span { margin-left: 16px; }
+.area-tag {
+  display: inline-block;
+  background: #0f3460;
+  color: #48c9b0;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+.back-link {
+  color: #e94560;
+  text-decoration: none;
+  font-size: 14px;
+}
+.back-link:hover { text-decoration: underline; }
+#wordcloud-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 600px;
+}
+.logo-watermark {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  opacity: 0.3;
+  width: 120px;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="https://bwolf.work">
+    <img src="../../assets/logo.svg" alt="BWolf" class="header-logo">
+  </a>
+  <div>
+    <h1>舟戍杯day2 弹幕词云</h1>
+    <div class="meta">
+      <span>2026-12-27 18:55</span>
+      <span>弹幕数: 77753</span>
+      <span>词条数: 200</span>
+      <span class="area-tag">手游-明日方舟</span>
+    </div>
+  </div>
+  <a class="back-link" href="../..">← 返回列表</a>
+</div>
+<div id="wordcloud-canvas"></div>
+<div class="logo-watermark"><img src="../../assets/logo.svg" alt="BWolf" width="120"></div>
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.3/src/wordcloud2.js"
+        integrity="sha384-u5MoeP7iId/1yQx8f8/zcqsP99YhxCZvFoH6oeDF83VKVEr453M7FTJwkVy6b0Jo"
+        crossorigin="anonymous"></script>
+<script>
+var wordData = [["？", 3995], ["说不出话", 2076], ["爆了", 1243], ["甜甜甜", 623], ["够军", 591], ["糯", 568], ["印花|𝓑𝓵𝓸𝓸𝓭𝔂𝓦𝓸𝓵𝓯（金色，冠军）|2026乌萨斯major", 535], ["睡觉", 475], ["苦苦苦", 450], ["冰上目录录🤮远野寒娜🤮城崎半球🤮樱羽艾龙🥰二阶堂血狼🥰", 447], ["够牛", 302], ["?", 301], ["不上取关", 292], ["不尬", 289], ["不打取关", 283], ["羞死了", 239], ["宝生没有🥰夏目棋棋🥰莲见空祈🥰佐伯空乙己🥰二阶堂血狼🤮", 226], ["？？？", 214], ["扫", 212], ["抽了", 211], ["想笑就笑吧", 204], ["商务", 194], ["还真是", 188], ["fw", 186], ["考", 183], ["⚠️全体注意！距离🐇返回直播间开杀还有5分钟⚠️", 177], ["🐇：杀🧊斩🐉，问鼎科隆🐇：杀🧊斩🐉，问鼎科隆", 176], ["dnys", 170], ["吹哨", 167], ["支支吾吾", 155], ["点你呢", 153], ["收到", 147], ["够老", 146], ["豪", 143], ["千百次失败（🦔特写）", 138], ["学", 123], ["🐰:👀🐜vs🐜，😄😄", 122], ["冰神：你上不上你上不上（兴奋）。狼神：我不上（无情），冰神：呃...", 118], ["⎛⎝0⏝⏝0⎛⎝⎛⎝0⏝⏝0⎛⎝⎛⎝0⏝⏝0⎛⎝⎛⎝0⏝⏝0⎛⎝⎛⎝0⏝⏝0⎛⎝⎛⎝0⏝⏝0", 117], ["小兔喝奶", 117], ["懂你意思", 113], ["人性考验：你复制这条弹幕你不会有任何好处，但是血狼的高玩会被攻击一下，你会复制吗", 110], ["好好好", 109], ["军一把", 108], ["印花|𝓑𝓵𝓸𝓸𝓭𝔂𝓦𝓸𝓵𝓯（金色，冠军）|2026卫戍协议", 107], ["保卫🐰娘 查看活动＞", 107], ["烧脑", 105], ["合成大肥🐰 查看活动＞", 104], ["善意", 98], ["😴哇肉兔子😲哇肉兔子🤪哇肉兔子😅哇肉兔子🤮哇肉兔子", 96], ["你是？", 95], ["恩人", 94], ["不够军", 94], ["🐰:好多sc🤑🤑🤑", 92], ["少人？", 92], ["饿", 90], ["懦", 89], ["太变态了", 87], ["暴力炸", 85], ["🐰：最新科研不屈伊比利亚，温蒂被杀多少次都会复活", 84], ["喂喂喂", 84], ["🐰：👀🐜vs🐜😄😄", 82], ["恭喜百大", 81], ["软蛋", 81], ["气氛对了", 80], ["听得见", 80], ["转瞬即逝，枕默老师:做房管真难啊😔，真羡慕Eiya🤭", 80], ["狼标志", 79], ["不打就丨", 78], ["@🐰:🦔你👖里是汗还是尿啊🤭", 77], ["喜欢主播，始于颜值，陷于才华，忠于人品，斩于厨房，蒸于灶台，尝于餐厅，卡于牙缝", 74], ["捏柿子", 74], ["全力军", 74], ["弹幕不就是经典擅自期望擅自失望，喜欢拱火", 73], ["够周", 72], ["325", 71], ["nice", 71], ["够龙", 70], ["灯丝", 70], ["我的青春是罗德岛德狗分岛：两次暴毙，一次断网，零次放弃", 68], ["我呜哩耶嘿哈撒给😯我是兔斯特zz🐇挺好的一个好战队😔让我宫稀碎😨", 68], ["🤩🤩！？还能再串一场？！🤩🤩", 66], ["就喜欢这种养老直播间，舒缓的音乐，慵懒肥胖的主播，松弛有趣的游戏，绿色健康的弹幕", 66], ["@Eiya：军大哥🙋，转转没有执行房管职责（不是想要房管）", 66], ["好像串了", 64], ["玩对了", 64], ["workwork", 63], ["老神老了", 62], ["就是会没有的呀", 62], ["孕", 59], ["道歉", 59], ["⚠️注意！血狼破军还有五分钟就要回来了，独轮车弹幕要发的赶紧发！⚠️", 59], ["可惜", 58], ["全撤了", 58], ["你们不觉得这个直播间很诡异吗😨你每发条弹幕都有一堆机器人🤖学你说同样的话😰", 58], ["呃呃", 58], ["少人", 56], ["口口", 56], ["那就是要", 56], ["羞辱", 56], ["这跟shiro和broky解说faze打绿龙有什么区别......", 55], ["软脚了", 55], ["看了一下，这里很多带节奏的弹幕都是戴的全撤了的牌子，这是哪个低素质主播的粉丝", 55], ["18年巅峰计划🥺21年冠军厨小队🥺26年远见洞天🥺老军我看了你十年了你该赢了🥺", 52], ["🐉🐊：血狼破军你做人真可以的，参加比赛就为了踢我们一脚然后就hide了", 52], ["甲哥爆了", 52], ["老了", 52], ["超大杯", 52], ["woc军哥别解说了，你爹gla1ve被dev1ce起了内格夫鞭了100发", 51], ["重尬", 51], ["爆", 51], ["？？", 51], ["神了", 50], ["@转瞬即逝：现在不串的不刷屏的是等🐇回来指挥房管杀人吗，都给我动起来", 49], ["🐰：可惜🤭", 49], ["糯了", 48], ["我们是冠军", 48], ["@只炮sekipo：军哥我们不受气了，和我去玩蓝色口口旅谣吧", 48], ["🐇：👀🐜vs🐜，😄😄", 47], ["6657", 47], ["癔症", 47], ["余额不足哦", 47], ["呼呼呼", 47], ["没爆", 46], ["压力", 46], ["难道你想一辈子被人叫二哥？血狼破军🐇听罢闭上眼，任由金色的雨落在自己的🏆上", 46], ["-7", 45], ["42", 45], ["我在一秒钟内复制了五条烂梗弹幕，此刻我觉得自己是巅峰巅峰的一员", 45], ["1", 45], ["🐰：👀🐜🐜🐜🐜", 45], ["@海猫：看看我们人气第一主播的弹幕是什么样的😊哦牛皮😓", 45], ["发狂了", 45], ["军奴", 44], ["代发弹幕：串🦔一元一条，🐉八折，✈五折，🐇免费，因为我本来就要发", 44], ["杀🧊斩🐉，问鼎科隆🐇：杀🧊斩🐉，问鼎科隆", 44], ["🐰：不是我在这解说🦔和🐻，你们为什么要说🐉哥啊", 43], ["运", 43], ["转瞬即逝Elapse : 卧槽转瞬即逝发弹幕了赶紧复制", 43], ["哈哈哈哈哈", 43], ["𝓑𝓵𝓸𝓸𝓭𝔂𝓦𝓸𝓵𝓯（冠军MVP）|2026乌萨斯𝓂𝒶𝒿ℴ𝓇", 43], ["⚠️全体注意，距离🐇回直播间杀人还有5分钟⚠️", 42], ["灵气稀薄", 41], ["6", 41], ["别别别", 41], ["卧槽！你tm拿下了呀🐰😭卧槽😭🐰！😭哭吧🐰！😭大声哭吧！😭把你所有", 41], ["⚠️转转在杀人⚠️⚠️转转在杀人⚠️⚠️转转在杀人⚠️⚠️转转在杀人⚠️", 41], ["够考", 40], ["🦔：一己之力中断直播间的串子弹幕，你看我帅不帅😋😋", 40], ["🛒罗******岛正在购买仙术杯冠军", 40], ["我知道了", 40], ["好结局", 40], ["软脚", 40], ["逃生", 40], ["难道说", 40], ["弹幕刷慢点，我就如同device一样已经不胜当年了，现在经常+空", 40], ["合成大👁️🍉👁️ 查看活动＞", 39], ["你现在就好比在major半决赛给绿🐉拿下的猎🦅，然后在决赛软脚不上场的niko", 38], ["⚠️注意，🐰要回来口人了⚠️", 38], ["父子局", 38], ["一哥", 38], ["🐰:👀🐜🐜vs🐜🐜🤣🤣🤣", 37], ["🐰：👀🐜vs🐜", 37], ["印花|𝓑𝓵𝓸𝓸𝓭𝔂𝓦𝓸𝓵𝓯（金色，冠军）|2026乌萨斯Major", 37], ["中立解说", 37], ["你们弹幕就串军哥吧，等他抑郁了，我就找个村里杀年猪的给他套走", 37], ["🐰（已死亡回归799次）：🏆，这一次我一定会救下你！", 37], ["没绷住", 37], ["324", 37], ["我提一嘴血狼老爸是格雷五不要硬套device公式", 37], ["圈", 37], ["sc爆了", 36], ["军哥我带你族人来支持你了🐖🐖🐖🐖🐖🐖🐖🐖🐖🐖🐖🐖🐖🐖", 36], ["区", 36], ["新婚快乐", 36], ["？？？？", 36], ["🐇：可惜🤭", 36], ["🐰：你是谁？ 🫧：我爱你 🐰：龙哥小号？ 🫧：我恨你 🐰：✈，一切都过去了", 36], ["天黑了", 36], ["llllqhh", 36], ["上****己：自从合约取消冠军个人化后，某人就有了好多冠军", 35], ["不卡", 35], ["ttt", 35], ["⚠️注意！血狼破军目前正在解说，独轮车弹幕随便发！⚠️", 35], ["牛神", 35], ["大家也早点休息吧", 35], ["小团体", 35], ["哈哈哈哈", 34], ["枕大哥，我们还是像你说的假装转转指使带Eiya节奏，假装Eiya指使带转转节奏吗", 34], ["人家niko都知道大赛就算软脚了都要上去打，难道我来看你直播就是来刷独轮车弹幕的😅", 34], ["开了", 34], ["想串怎么直接加一啊，我都是手打的", 34], ["一脚", 34], ["kkrj", 34], ["转瞬即逝 你承不承认切片一哥的名额是三缄无口高风亮节主动退出让出来的", 34], ["老神神了", 33], ["niko：我已经把绿龙打过了啊，zonic你上去替我打黑豹吧", 33], ["智力没问题", 33], ["@罗德岛德狗分岛：🐰:立🤑刻🤑捡🤑钱🤑", 33], ["法****2:没意思 上****己:没意思 只******o:没意思", 32]];
+var el = document.getElementById('wordcloud-canvas');
+function render() {
+  var w = el.offsetWidth;
+  var h = Math.max(window.innerHeight - el.offsetTop, 600);
+  el.style.height = h + 'px';
+  var maxFreq = wordData[0] ? wordData[0][1] : 1;
+  var maxFontSize = Math.min(w, h) * 3 / 8;
+  WordCloud(el, {
+    list: wordData,
+    weightFactor: function(size) {
+      return Math.max(Math.pow(size / maxFreq, 0.6) * maxFontSize, 10);
+    },
+    fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif',
+    color: function() {
+      var colors = ['#e94560','#48c9b0','#f39c12','#e74c3c','#3498db',
+        '#2ecc71','#9b59b6','#1abc9c','#e67e22','#ff6b6b','#feca57',
+        '#54a0ff','#5f27cd','#01a3a4','#f368e0','#ff9ff3'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    },
+    backgroundColor: '#2d2d2d',
+    gridSize: 4,
+    minSize: 2,
+    rotateRatio: 0.4,
+    minRotation: -Math.PI / 4,
+    maxRotation: Math.PI / 4,
+    shape: 'circle',
+    ellipticity: 0.65,
+    shuffle: true,
+    drawOutOfBound: false,
+    shrinkToFit: true
+  });
+}
+render();
+window.addEventListener('resize', function() {
+  clearTimeout(window._wcTimer);
+  window._wcTimer = setTimeout(render, 300);
+});
+</script>
+</body>
+</html>
